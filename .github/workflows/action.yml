@@ -34,5 +34,9 @@ jobs:
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASS }}
           protocol: ftps
+          # The data-channel TLS check fails against alwaysdata's passive-mode
+          # replies ("Host: localhost" cert mismatch) on this action's bundled
+          # basic-ftp version; relax verification to work around it.
+          security: loose
           local-dir: dist/
           server-dir: /
