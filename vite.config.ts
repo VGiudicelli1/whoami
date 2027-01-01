@@ -1,4 +1,3 @@
-//import glsl from 'vite-plugin-glsl';
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
 
@@ -11,12 +10,13 @@ export default defineConfig({
         sourcemap: true,
         rollupOptions: {
             input: {
-                main: resolve(__dirname, 'index.html'),
+                main: resolve(import.meta.dirname, 'index.html'),
             },
             output: {
-                manualChunks: {
-//                    three: ['three'],
-                    vue: ['vue', 'vuex'],
+                manualChunks(id) {
+                    if (id.includes('node_modules/vue') || id.includes('node_modules/vuex')) {
+                        return 'vue';
+                    }
                 },
             },
         },
@@ -27,7 +27,6 @@ export default defineConfig({
     },
     plugins: [
         vue(),
-//        glsl(),
     ],
     resolve: {
         alias: {
