@@ -28,11 +28,15 @@ jobs:
           VITE_APP_VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
       - name: Sync files to hosting
         if: ${{ startsWith(github.ref, 'refs/tags/v') && matrix.node-version == '22.x' }}
-        uses: SamKirkland/FTP-Deploy-Action@4.0.0
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_HOST }}
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASS }}
           protocol: ftps
+          # The data-channel TLS check fails against alwaysdata's passive-mode
+          # replies ("Host: localhost" cert mismatch) on this action's bundled
+          # basic-ftp version; relax verification to work around it.
+          security: loose
           local-dir: dist/
           server-dir: /
