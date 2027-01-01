@@ -31,10 +31,13 @@ npm run build
 
 to deploy on your own site with ftp access:
 
-- create a branch named `deploy`
 - add secrets `FTP_HOST`, `FTP_USER`, `FTP_PASS` on github
-- merge your current branch with `deploy` (with a PR to be safe)
-- note: you can deploy with an other branch on an other location by editing `.github/workflow/action.yml`. For example: using branches `deploy` and `deploy-preprod` can be usefull if you want to deploy in two times.
+- on `main`, create and push a semver tag prefixed with `v` (e.g. `v1.2.3`):
+  ```bash
+  git tag v1.2.3
+  git push origin v1.2.3
+  ```
+- this triggers the build and FTP deploy for that tag; the deployed version number is shown at the bottom-right of the page (builds that aren't from a tag show `dev-<commit sha>` there instead)
 
 ## needs
 

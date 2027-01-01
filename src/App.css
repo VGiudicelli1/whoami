@@ -30,3 +30,16 @@ div.component-app div.content-box div.content {
     box-shadow: var(--shadow-lg);
     padding: var(--space-5);
 }
+
+div.component-app div.version {
+    position: fixed;
+    right: var(--space-2);
+    bottom: var(--space-2);
+    z-index: 5;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.85);
+    background-color: rgba(31, 47, 70, 0.55);
+    padding: 0.2em 0.6em;
+    border-radius: var(--radius-sm);
+    pointer-events: none;
+}

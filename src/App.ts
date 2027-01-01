@@ -29,7 +29,10 @@ export default defineComponent({
         },
         onglet_value() {
             return storeOnglets.state.onglets.get(this.onglet);
-        }
+        },
+        version() {
+            return __APP_VERSION__;
+        },
     },
     template: `
     <div class="component-app">
@@ -50,6 +53,7 @@ export default defineComponent({
                 <Contact v-if="this.onglet=='contact'" />
             </div>
         </div>
+        <div class="version">{{ this.version }}</div>
     </div>
     `,
 });
